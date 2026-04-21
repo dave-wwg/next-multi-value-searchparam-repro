@@ -42,6 +42,13 @@ pnpm exec playwright test
 Both Playwright tests pass — including the one asserting the buggy DOM state —
 which demonstrates the bug is deterministic, not a race.
 
+### Manually
+
+1. Load `localhost:3100`.
+2. Toggle each of the 2 filters on, incrementing the count by 1 each time.
+3. Toggle one of the filters off — the count does **not** decrement as
+   expected and the server-rendered values stay stale.
+
 ## Observed output after `toggle A on → toggle B on → toggle A off`
 
 ```
